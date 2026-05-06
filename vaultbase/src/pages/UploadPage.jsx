@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import FieldMappingTable from '../components/upload/FieldMappingTable'
 import FileDropZone from '../components/upload/FileDropZone'
 import FlaggedRecordsTable from '../components/upload/FlaggedRecordsTable'
@@ -122,6 +123,7 @@ function isSpreadsheetFile(file) {
 }
 
 function UploadPage() {
+    const location = useLocation();
     const [summary, setSummary] = useState(emptySummary);
     const [fields, setFields] = useState([]);
     const [flaggedRecords, setFlaggedRecords] = useState([]);
@@ -129,6 +131,7 @@ function UploadPage() {
     const [isParsing, setIsParsing] = useState(false);
 
     const hasParsedData = useMemo(() => fields.length > 0, [fields]);
+    const organization = location.state?.organization;
 
     function resetUploadState() {
         setFields([]);
@@ -196,6 +199,11 @@ function UploadPage() {
                 <div className="mb-8">
                     <p className="text-sm font-semibold uppercase tracking-wide text-[#ffed00]">VaultBase import</p>
                     <h1 className="mt-2 text-3xl font-bold text-white/80">Upload organization data</h1>
+                    {organization && (
+                        <p className="mt-2 text-sm text-white/55">
+                            Uploading for <span className="text-[#ffed00]">{organization.orgName}</span> ({organization.orgId})
+                        </p>
+                    )}
                 </div>
 
                 <div className="grid gap-5">

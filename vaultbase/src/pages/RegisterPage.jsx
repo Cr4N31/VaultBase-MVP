@@ -1,30 +1,45 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import OrgTypeSelector from '../components/registration/OrgTypeSelector';
 import AdminContactForm from '../components/registration/AdminContactForm';
 import DataTypeSelector from '../components/registration/DataTypeSelector';
-import RegisterSuccessPage from './RegisterSuccessPage';
-
-function createOrganizationId() {
-    const first = Math.floor(100 + Math.random() * 900);
-    const second = Math.floor(100 + Math.random() * 900);
-    const third = Math.floor(10 + Math.random() * 90);
-
-    return `VB-${first}-${second}-${third}`;
-}
+import registerOrg from '../api/registerOrg';
 
 function RegisterPage(){
 const [orgName, setOrgName] = useState("")
-const [isRegistered, setIsRegistered] = useState(false)
-const [organizationId, setOrganizationId] = useState("")
+const [selectedOrgType, setSelectedOrgType] = useState("")
 const [isFormComplete, setIsFormComplete] = useState(false)
+const [error, setError] = useState("")
+const [isSubmitting, setIsSubmitting] = useState(false)
+const navigate = useNavigate()
 const orgTypes = ["SME School", "Large School", "Clinic", "Business"];
 
-function handleSubmit(e) {
+async function handleSubmit(e) {
     e.preventDefault();
-    setOrganizationId(createOrganizationId());
-    setIsRegistered(true);
-    e.currentTarget.reset();
-    setIsFormComplete(false);
+    setError("");
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const registration = Object.fromEntries(formData.entries());
+
+    try {
+        const organization = await registerOrg(registration);
+
+        setOrgName(organization.orgName);
+        form.reset();
+        setSelectedOrgType("");
+        setIsFormComplete(false);
+        navigate('/register-success', {
+            state: {
+                organization,
+            },
+        });
+    } catch (registrationError) {
+        setError(registrationError.message);
+    } finally {
+        setIsSubmitting(false);
+    }
 }
 
 function handleFormInput(e) {
@@ -32,16 +47,21 @@ function handleFormInput(e) {
 
     if (e.target.name === "orgName") {
         setOrgName(e.target.value);
-        setIsRegistered(false);
     }
 
     setIsFormComplete(form.checkValidity());
+}
+
+function handleOrgTypeChange(orgType) {
+    setSelectedOrgType(orgType);
+    setError("");
 }
 
     return(
         <main className="min-h-screen bg-black px-4 py-10 text-white">
             <form
                 className="mx-auto max-w-2xl rounded-lg border border-[#ffed00]/25 bg-black/80 p-6 shadow-[0_0_0_1px_rgba(255,237,0,0.06)] sm:p-8"
+                onChange={handleFormInput}
                 onInput={handleFormInput}
                 onSubmit={handleSubmit}
             >
@@ -59,7 +79,11 @@ function handleFormInput(e) {
                             required 
                         />
                     </div>
-                    <OrgTypeSelector orgTypes={orgTypes}/>
+                    <OrgTypeSelector
+                        orgTypes={orgTypes}
+                        selectedOrgType={selectedOrgType}
+                        onOrgTypeChange={handleOrgTypeChange}
+                    />
                     <DataTypeSelector/>
                     <AdminContactForm/>
                 </div>
@@ -68,18 +92,13 @@ function handleFormInput(e) {
                 <div className="mt-8 flex items-center justify-center">
                     <button className="rounded-md border border-[#ffed00] bg-transparent px-6 py-3 font-semibold text-[#ffed00] transition hover:border-[#ffed00]/40 hover:text-[#ffed00]/40 focus:outline-none focus:ring-2 focus:ring-[#ffed00] focus:ring-offset-2 focus:ring-offset-black disabled:cursor-not-allowed disabled:border-white/15 disabled:text-white/25 disabled:hover:border-white/15 disabled:hover:text-white/25" 
                             type="submit" 
-                            disabled={!isFormComplete}
+                            disabled={!isFormComplete || isSubmitting}
                             >
-                            Register organization
+                            {isSubmitting ? "Registering..." : "Register organization"}
                     </button>
                 </div>
+                {error && <p className="mt-4 text-center text-sm text-red-300">{error}</p>}
             </form>
-            {isRegistered && (
-                <RegisterSuccessPage
-                    orgName={orgName}
-                    organizationId={organizationId}
-                />
-            )}
         </main>
     )
 }
