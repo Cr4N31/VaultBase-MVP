@@ -1,7 +1,7 @@
-import RegisterPage from "./pages/RegisterPage";
+import UploadPage from "./pages/UploadPage";
 function App(){
   return (
-    <RegisterPage/>
+    <UploadPage/>
   )
 }
 
