@@ -1,11 +1,11 @@
 import express from 'express'
-import { createOrg, DuplicateOrganizationError, ValidationError } from '../services/orgService.js'
+import { createOrganization, DuplicateOrganizationError, ValidationError } from '../services/orgService.js'
 
 const router = express.Router()
 
 router.post('/registerOrg', async (req, res) => {
     try {
-        const organization = await createOrg(req.body || {})
+        const organization = await createOrganization(req.body || {})
 
         return res.status(201).json({
             organization,

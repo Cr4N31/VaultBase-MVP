@@ -9,6 +9,7 @@ function FileDropZone({ error, fileName, isParsing, onFileSelect }) {
             className="rounded-lg border border-dashed border-[#ffed00]/35 bg-white/[0.03] p-8 text-center transition hover:border-[#ffed00]/70"
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
+            data-aos="fade-up"
         >
             <input
                 className="sr-only"

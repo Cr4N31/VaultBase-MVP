@@ -58,7 +58,7 @@ function handleOrgTypeChange(orgType) {
 }
 
     return(
-        <main className="min-h-screen bg-black px-4 py-10 text-white">
+        <main className="min-h-screen bg-black px-4 py-10 text-white" data-aos="fade-up">
             <form
                 className="mx-auto max-w-2xl rounded-lg border border-[#ffed00]/25 bg-black/80 p-6 shadow-[0_0_0_1px_rgba(255,237,0,0.06)] sm:p-8"
                 onChange={handleFormInput}

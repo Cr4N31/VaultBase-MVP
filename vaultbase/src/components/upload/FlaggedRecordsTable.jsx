@@ -1,7 +1,14 @@
-function FlaggedRecordsTable({ records }) {
+function FlaggedRecordsTable({ records, summary }) {
     return (
-        <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#ffed00]">Flagged Records</h2>
+        <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5" data-aos="fade-up">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <h2 className="text-sm font-semibold uppercase tracking-wide text-[#ffed00]">Flagged Records</h2>
+                {summary && (
+                    <p className="text-sm text-white/55">
+                        {summary.flaggedRows} flagged of {summary.totalRows} rows
+                    </p>
+                )}
+            </div>
             <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[520px] text-left text-sm">
                     <thead className="border-b border-white/10 text-white/45">
@@ -13,10 +20,10 @@ function FlaggedRecordsTable({ records }) {
                     </thead>
                     <tbody className="divide-y divide-white/10 text-white/75">
                         {records.length > 0 ? records.map((record) => (
-                            <tr key={`${record.row}-${record.fields.join("-")}`}>
-                                <td className="py-3 pr-4 text-white">{record.row}</td>
-                                <td className="py-3 pr-4">{record.issue}</td>
-                                <td className="py-3 text-red-300">{record.fields.join(", ")}</td>
+                            <tr key={`${record.rowNumber}-${record.issues.map((issue) => issue.field).join("-")}`}>
+                                <td className="py-3 pr-4 text-white">{record.rowNumber}</td>
+                                <td className="py-3 pr-4">{record.issues.map((issue) => issue.message).join(" ")}</td>
+                                <td className="py-3 text-red-300">{record.issues.map((issue) => issue.field).join(", ")}</td>
                             </tr>
                         )) : (
                             <tr>

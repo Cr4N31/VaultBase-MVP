@@ -20,3 +20,24 @@ CREATE TABLE IF NOT EXISTS organizations (
     CONSTRAINT organizations_org_id_key UNIQUE (org_id),
     CONSTRAINT organizations_org_name_key UNIQUE (org_name)
 );
+
+CREATE TABLE IF NOT EXISTS student_records (
+    id BIGSERIAL PRIMARY KEY,
+    org_id TEXT NOT NULL REFERENCES organizations(org_id) ON DELETE CASCADE,
+    student_name TEXT NOT NULL,
+    student_id TEXT NOT NULL,
+    class_name TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    score NUMERIC(5, 2) NOT NULL CHECK (score >= 0 AND score <= 100),
+    grade TEXT NOT NULL,
+    term TEXT NOT NULL,
+    session TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CHECK (btrim(student_name) <> ''),
+    CHECK (btrim(student_id) <> ''),
+    CHECK (btrim(class_name) <> ''),
+    CHECK (btrim(subject) <> ''),
+    CHECK (btrim(grade) <> ''),
+    CHECK (btrim(term) <> ''),
+    CHECK (btrim(session) <> '')
+);

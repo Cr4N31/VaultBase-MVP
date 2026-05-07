@@ -32,7 +32,7 @@ function requiredString(value, fieldName) {
 function validateRegistration(input) {
     const orgName = requiredString(input.orgName, 'Organization name')
     const orgType = requiredString(input.orgType, 'Organization type')
-    const primaryDataType = requiredString(input.primaryDataType, 'Primary data type')
+    const primaryDataType = requiredString(input.primaryDataType || input.dataType, 'Primary data type')
     const adminName = requiredString(input.adminName, 'Admin name')
     const adminEmail = requiredString(input.adminEmail, 'Admin email').toLowerCase()
 
@@ -58,11 +58,10 @@ function validateRegistration(input) {
 }
 
 function generateOrgId() {
-    const first = crypto.randomInt(100, 1000)
-    const second = crypto.randomInt(100, 1000)
-    const third = crypto.randomInt(10, 100)
+    const year = new Date().getFullYear()
+    const random = crypto.randomInt(10000, 100000)
 
-    return `VB-${first}-${second}-${third}`
+    return `VB-${year}-${random}`
 }
 
 export async function createOrganization(input) {
@@ -118,3 +117,5 @@ export async function createOrganization(input) {
 
     throw new Error('Unable to generate a unique organization ID.')
 }
+
+export const createOrg = createOrganization
