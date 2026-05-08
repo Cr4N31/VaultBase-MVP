@@ -7,6 +7,7 @@ import RegisterSuccessPage from "./pages/RegisterSuccessPage";
 import UploadPage from "./pages/UploadPage";
 import PreCommitSummaryPage from "./pages/PreCommitSummaryPage";
 import FlaggedRecordsPage from "./pages/FlaggedRecordsPage";
+import StorageConfirmPage from "./pages/StorageConfirmPage";
 
 function App(){
     useEffect(() => {
@@ -23,6 +24,7 @@ function App(){
       <Route path="/upload" element={<UploadPage />} />
       <Route path="/pre-commit-summary" element={<PreCommitSummaryPage />} />
       <Route path="/flagged-records" element={<FlaggedRecordsPage />} />
+      <Route path="/storage/confirm" element={<StorageConfirmPage />} />
     </Routes>
   )
 }

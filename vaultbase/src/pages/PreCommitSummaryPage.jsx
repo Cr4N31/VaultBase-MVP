@@ -26,10 +26,15 @@ function PreCommitSummaryPage() {
                 records: uploadResult.cleanRecords,
             })
 
-            navigate('/upload', {
+            console.log('Commit successful:', result)
+
+            navigate('/storage/confirm', {
                 state: {
-                    organization,
-                    commitResult: result,
+                    commitResult: {
+                        orgId: organization?.orgId,
+                        orgName: organization?.orgName,
+                        ...result,
+                    }
                 },
             })
         } catch (commitError) {
@@ -54,7 +59,7 @@ function PreCommitSummaryPage() {
 
                 <ParseSummaryCard summary={uploadResult.summary} />
 
-                <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5" data-aos="fade-up">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                         <h2 className="text-sm font-semibold uppercase tracking-wide text-[#ffed00]">Clean Records</h2>
                         <p className="text-sm text-white/55">{uploadResult.cleanRecords.length} records ready</p>

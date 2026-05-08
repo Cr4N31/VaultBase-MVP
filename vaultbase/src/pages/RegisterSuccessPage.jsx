@@ -20,7 +20,7 @@ function RegisterSuccessPage(){
 
     return(
         <main className="min-h-screen bg-black px-4 py-10 text-white">
-            <section className="mx-auto max-w-2xl rounded-lg border border-emerald-400/25 bg-white/[0.03] p-6 text-center text-white/70 sm:p-8">
+            <section className="mx-auto max-w-2xl rounded-lg border border-emerald-400/25 bg-white/[0.03] p-6 text-center text-white/70 sm:p-8" data-aos="fade-up">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-400/10">
                     <svg className="h-8 w-8 animate-[checkmark-pop_500ms_ease-out] text-emerald-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
