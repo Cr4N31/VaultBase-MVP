@@ -1,7 +1,7 @@
-function OrgTypeSelector({ orgTypes, selectedOrgType, onOrgTypeChange }){
-    return(
+function OrgTypeSelector({ orgTypes, selectedOrgType, onOrgTypeChange }) {
+    return (
         <div className="flex flex-col gap-1.5">
-            <p className="text-sm font-medium text-[#ffed00]">Organization type</p>
+            <p className="text-xs text-white/45">Organization type</p>
             <div className="flex flex-wrap gap-2">
                 {orgTypes.map((type) => (
                     <label className="cursor-pointer" key={type}>
@@ -14,7 +14,7 @@ function OrgTypeSelector({ orgTypes, selectedOrgType, onOrgTypeChange }){
                             onChange={(e) => onOrgTypeChange(e.target.value)}
                             required
                         />
-                        <span className="inline-flex rounded-md border border-white/20 px-4 py-2 text-sm font-medium text-white/70 transition hover:border-[#ffed00] hover:text-[#ffed00] peer-checked:border-[#ffed00] peer-checked:text-[#ffed00] peer-focus-visible:ring-1 peer-focus-visible:ring-[#ffed00]">
+                        <span className="inline-flex rounded-md border border-white/15 px-4 py-2 text-xs text-white/50 transition hover:border-white/30 hover:text-white/70 peer-checked:border-[#ffed00] peer-checked:text-[#ffed00] peer-checked:bg-[#ffed00]/[0.06]">
                             {type}
                         </span>
                     </label>

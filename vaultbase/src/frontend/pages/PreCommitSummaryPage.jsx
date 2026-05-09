@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import commitRecords from '../api/commitRecords'
 import ParseSummaryCard from '../components/upload/ParseSummaryCard'
 import FlaggedRecordsTable from '../components/upload/FlaggedRecordsTable'
+import Footer from '../components/shared/Footer'
 import { useState } from 'react'
 
 function PreCommitSummaryPage() {
@@ -117,6 +118,7 @@ function PreCommitSummaryPage() {
                 </div>
                 {error && <p className="text-right text-sm text-red-300">{error}</p>}
             </div>
+            <Footer />
         </main>
     )
 }
