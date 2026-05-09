@@ -36,7 +36,7 @@ function UploadPage() {
     }
 
     return (
-        <main className="min-h-screen bg-black px-4 py-10 text-white">
+        <main className="min-h-screen bg-black px-4 py-10 text-white" data-aos="fade-up">
             <div className="mx-auto max-w-5xl">
                 <div className="mb-8">
                     <p className="text-sm font-semibold uppercase tracking-wide text-[#ffed00]">VaultBase import</p>
