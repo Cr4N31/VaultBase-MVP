@@ -8,6 +8,7 @@ import UploadPage from "./frontend/pages/UploadPage";
 import PreCommitSummaryPage from "./frontend/pages/PreCommitSummaryPage";
 import FlaggedRecordsPage from "./frontend/pages/FlaggedRecordsPage";
 import StorageConfirmPage from "./frontend/pages/StorageConfirmPage";
+import PublicSearchPage from "./frontend/pages/PublicSearchPage";
 
 function App(){
     useEffect(() => {
@@ -25,6 +26,7 @@ function App(){
       <Route path="/pre-commit-summary" element={<PreCommitSummaryPage />} />
       <Route path="/flagged-records" element={<FlaggedRecordsPage />} />
       <Route path="/storage/confirm" element={<StorageConfirmPage />} />
+      <Route path="/search" element={<PublicSearchPage />} />
     </Routes>
   )
 }
