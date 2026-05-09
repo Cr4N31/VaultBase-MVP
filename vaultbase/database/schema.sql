@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS student_records (
     term TEXT NOT NULL,
     session TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    committed_at TIMESTAMPTZ,
     CHECK (btrim(student_name) <> ''),
     CHECK (btrim(student_id) <> ''),
     CHECK (btrim(class_name) <> ''),

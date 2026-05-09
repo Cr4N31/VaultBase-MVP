@@ -13,11 +13,11 @@ export async function storeEncryptedRecords({ orgId, records }){
         encrypt(record.studentId),
         encrypt(record.className),
         encrypt(record.subject),
-        encrypt(record.score),
+        record.score,
         encrypt(record.grade),
         encrypt(record.term),
         encrypt(record.session),
-        encrypt(record.committedAt),
+        committedAt,
     ])
 
     let paramIndex = 1
@@ -35,10 +35,11 @@ export async function storeEncryptedRecords({ orgId, records }){
         flatValues
     )
 
+
     return{
         orgId,
         committedCount: records.length,
         committedAt: committedAt.toISOString(),
-        encryptionStatus: 'AES-256-CBC - all fields encrypted',
+        encryptionStatus: 'AES-256-CBC - AII encrypted (names, IDs, class, subject, grade, term, session)',
     }
 }
