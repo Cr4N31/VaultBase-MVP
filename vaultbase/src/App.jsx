@@ -2,12 +2,12 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import RegisterPage from "./pages/RegisterPage";
-import RegisterSuccessPage from "./pages/RegisterSuccessPage";
-import UploadPage from "./pages/UploadPage";
-import PreCommitSummaryPage from "./pages/PreCommitSummaryPage";
-import FlaggedRecordsPage from "./pages/FlaggedRecordsPage";
-import StorageConfirmPage from "./pages/StorageConfirmPage";
+import RegisterPage from "./frontend/pages/RegisterPage";
+import RegisterSuccessPage from "./frontend/pages/RegisterSuccessPage";
+import UploadPage from "./frontend/pages/UploadPage";
+import PreCommitSummaryPage from "./frontend/pages/PreCommitSummaryPage";
+import FlaggedRecordsPage from "./frontend/pages/FlaggedRecordsPage";
+import StorageConfirmPage from "./frontend/pages/StorageConfirmPage";
 
 function App(){
     useEffect(() => {
