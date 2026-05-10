@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import FileDropZone from '../components/upload/FileDropZone'
 import uploadSpreadsheet from '../api/uploadSpreadsheet'
 
@@ -11,6 +11,10 @@ function UploadPage() {
 
     const organization = location.state?.organization;
     const commitResult = location.state?.commitResult;
+
+    if (!organization?.orgId) {
+        return <Navigate to="/register" replace />
+    }
 
     async function handleFileSelect(file) {
         if (!file) {

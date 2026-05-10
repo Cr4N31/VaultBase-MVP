@@ -13,8 +13,8 @@ function PreCommitSummaryPage() {
     const organization = location.state?.organization
     const uploadResult = location.state?.uploadResult
 
-    if (!uploadResult) {
-        return <Navigate to="/upload" replace state={{ organization }} />
+    if (!uploadResult || !organization?.orgId) {
+        return <Navigate to="/upload" replace />
     }
 
     async function handleCommit() {
